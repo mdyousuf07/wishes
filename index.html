@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday login</title>
+    <link rel='stylesheet' href="D:\html\CSS file\b-day-login.css">   
+</head>
+<body>
+
+    <!-- Animated Background Face -->
+    <div class="face-container">
+        <div class="face">
+            <div class="face-outline"></div>
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="smile"></div>
+        </div>
+    </div>
+
+    <!-- Floating Orbs -->
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+
+    <!-- Login Box -->
+    <div class="login-box">
+        <div class="login-icon" onclick="winkFace()">🥰</div>
+        <div class="login-title">Welcome Back</div>
+        <div class="login-subtitle">Love yourself, sign in to continue</div>
+
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="text1" placeholder="Enter your username" autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="pass1" placeholder="Enter your password">
+        </div>
+
+        <button class="login-btn" onclick="shows()">LOGIN</button>
+
+        <p class="error-msg" id="ans"></p>
+    </div>
+
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-content">
+            <div class="success-face">🥰</div>
+            <div class="success-text">Welcome! You are loved ❤️</div>
+        </div>
+    </div>
+
+    <script>
+        // Credentials
+        var name = 'shakira';
+        var password = '08062007';
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-particle';
+            heart.innerHTML = ['❤️', '💖', '💗', '💓', '💕'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        // Generate hearts periodically
+        setInterval(createHeart, 800);
+
+        // Wink animation on icon click
+        function winkFace() {
+            const icon = document.querySelector('.login-icon');
+            icon.innerHTML = '😉';
+            setTimeout(() => {
+                icon.innerHTML = '🥰';
+            }, 1000);
+        }
+
+        // Cursor trail effect
+        document.addEventListener('mousemove', (e) => {
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.left = e.pageX + 'px';
+            trail.style.top = e.pageY + 'px';
+            document.body.appendChild(trail);
+            
+            setTimeout(() => {
+                trail.style.opacity = '0';
+                setTimeout(() => trail.remove(), 500);
+            }, 100);
+        });
+
+        // Login function
+        function shows() {
+            var nametext = document.getElementById('text1').value;
+            var pass = document.getElementById('pass1').value;
+            var errorMsg = document.getElementById('ans');
+
+            if (name === nametext && pass === password) {
+                // Success animation
+                const overlay = document.getElementById('successOverlay');
+                overlay.classList.add('show');
+                
+                // Create celebration hearts
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(createHeart, i * 100);
+                }
+
+                // Redirect after animation
+                setTimeout(() => {
+                    window.location.href = "file:///D:/html/HTML%20file/insidepage.html";
+                }, 2500);
+            } else {
+                // Error animation
+                errorMsg.textContent = 'Incorrect username and password';
+                errorMsg.classList.add('show');
+                
+                // Shake effect on login box
+                const box = document.querySelector('.login-box');
+                box.style.animation = 'none';
+                setTimeout(() => {
+                    box.style.animation = 'shake 0.5s ease';
+                }, 10);
+
+                // Hide error after 3 seconds
+                setTimeout(() => {
+                    errorMsg.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        // Enter key support
+        document.getElementById('pass1').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') shows();
+        });
+
+        document.getElementById('text1').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') shows();
+        });
+
+        // Add shake animation dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                20% { transform: translateX(-10px); }
+                40% { transform: translateX(10px); }
+                60% { transform: translateX(-10px); }
+                80% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
