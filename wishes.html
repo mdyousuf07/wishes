@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0f0c29;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #c31432, #240b36);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: 0;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Balloons */
+        .balloon {
+            position: fixed;
+            font-size: 40px;
+            animation: floatUp linear infinite;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(-10deg) scale(0.5);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.6; }
+            100% {
+                transform: translateY(-100vh) rotate(10deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+            animation: sparkleAnim 2s ease-out forwards;
+            box-shadow: 0 0 10px #ffd700;
+        }
+
+        @keyframes sparkleAnim {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--sx), var(--sy)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .birthday-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 60px 50px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            max-width: 700px;
+            width: 90%;
+            animation: containerAppear 1.5s ease-out;
+            margin: 30px 0;
+        }
+
+        @keyframes containerAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(80px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Cake Icon */
+        .cake-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: cakeBounce 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes cakeBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(-5deg); }
+            75% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        /* Happy Birthday - STATIC (No animations) */
+        .happy-birthday {
+            font-family: 'Great Vibes', cursive;
+            font-size: 80px;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            margin-bottom: 5px;
+            line-height: 1.1;
+        }
+
+        /* To My Wife - Smaller with animation */
+        .to-my-wife {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            color: #ff6b9d;
+            margin-bottom: 30px;
+            animation: wifeFadeIn 2s ease-out 1s both, wifePulse 3s ease-in-out infinite 3s;
+        }
+
+        @keyframes wifeFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes wifePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Divider */
+        .divider {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffd700, #ff6b9d, transparent);
+            margin: 0 auto 30px;
+            border-radius: 2px;
+            animation: dividerExpand 2s ease-out 1.5s both;
+        }
+
+        @keyframes dividerExpand {
+            0% { width: 0; opacity: 0; }
+            100% { width: 100px; opacity: 1; }
+        }
+
+        /* Birthday Quote */
+        .quote-section {
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: quoteAppear 2s ease-out 2s both;
+        }
+
+        @keyframes quoteAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quote-marks {
+            font-size: 50px;
+            color: rgba(255, 215, 0, 0.3);
+            line-height: 0.5;
+        }
+
+        .quote-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            padding: 20px 0;
+            font-style: italic;
+        }
+
+        .quote-author {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #ff6b9d;
+            letter-spacing: 2px;
+        }
+
+        /* Wishes Button */
+        .wishes-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 16px 50px;
+            background: linear-gradient(135deg, #ffd700, #ff6b9d);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+            text-transform: uppercase;
+            animation: btnAppear 2s ease-out 2.5s both;
+        }
+
+        @keyframes btnAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .wishes-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .wishes-btn:hover::before {
+            left: 100%;
+        }
+
+        .wishes-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        .wishes-btn:active {
+            transform: translateY(0) scale(1);
+        }
+
+        /* Hidden Wishes */
+        .hidden-wishes {
+            margin-top: 30px;
+            padding: 30px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: none;
+        }
+
+        .hidden-wishes.show {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .hidden-wishes p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 24px;
+            color: #fff;
+            line-height: 2;
+            margin-bottom: 10px;
+        }
+
+        .hidden-wishes .heart-line {
+            color: #ff6b9d;
+            font-size: 20px;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            animation: confettiFall 4s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Heart burst */
+        .burst-heart {
+            position: fixed;
+            pointer-events: none;
+            animation: burst 1.5s ease-out forwards;
+            font-size: 30px;
+            z-index: 100;
+        }
+
+        @keyframes burst {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(2);
+                opacity: 0;
+            }
+        }
+
+        /* Candle flicker */
+        .candle {
+            display: inline-block;
+            animation: flicker 1.5s ease-in-out infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .happy-birthday { font-size: 50px; }
+            .to-my-wife { font-size: 30px; }
+            .quote-text { font-size: 22px; }
+            .birthday-container { padding: 40px 25px; }
+            .hidden-wishes p { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+
+    <!-- Balloons Container -->
+    <div id="balloonsContainer"></div>
+
+    <!-- Main Birthday Container -->
+    <div class="birthday-container">
+        
+        <!-- Cake Icon -->
+        <div class="cake-icon">🎂</div>
+
+        <!-- Happy Birthday - STATIC -->
+        <h1 class="happy-birthday">Happy Birthday</h1>
+        
+        <!-- To My Wife - Smaller with animation -->
+        <h2 class="to-my-wife">To My Wife</h2>
+        
+        <!-- Divider -->
+        <div class="divider"></div>
+
+        <!-- Birthday Quote -->
+        <div class="quote-section">
+            <div class="quote-marks">"</div>
+            <p class="quote-text" id="quoteText">
+                On your special day, I wish you all the love your heart can hold, all the joy a day can bring, and all the blessings a life can unfold. You are my greatest gift, and I celebrate you today and always.
+            </p>
+            <div class="quote-marks">"</div>
+            <p class="quote-author">— With All My Love</p>
+        </div>
+
+        <!-- Wishes Button -->
+        <button class="wishes-btn" id="wishesBtn" onclick="showWishes()">
+            <span class="candle">🕯️</span> Make a Wish <span class="candle">🕯️</span>
+        </button>
+
+        <!-- Hidden Wishes -->
+        <div class="hidden-wishes" id="hiddenWishes">
+            <p><span class="heart-line">❤️</span> May your day be filled with endless smiles</p>
+            <p><span class="heart-line">💖</span> May your year be filled with boundless joy</p>
+            <p><span class="heart-line">💗</span> May every dream you hold come true</p>
+            <p><span class="heart-line">💕</span> May our love grow deeper with each passing day</p>
+            <p><span class="heart-line">💝</span> Happy Birthday to the queen of my heart!</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Create floating balloons
+        function createBalloons() {
+            const container = document.getElementById('balloonsContainer');
+            const balloons = ['🎈', '🎉', '🎊', '✨', '🌟', '💫', '🎁', '🍰', '🧁', '🥂'];
+            
+            setInterval(() => {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.innerHTML = balloons[Math.floor(Math.random() * balloons.length)];
+                balloon.style.left = Math.random() * 100 + 'vw';
+                balloon.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                balloon.style.fontSize = (Math.random() * 30 + 25) + 'px';
+                container.appendChild(balloon);
+                
+                setTimeout(() => balloon.remove(), 10000);
+            }, 800);
+        }
+
+        // Create sparkles
+        function createSparkles() {
+            setInterval(() => {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.top = Math.random() * 100 + 'vh';
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 50 + Math.random() * 100;
+                sparkle.style.setProperty('--sx', Math.cos(angle) * distance + 'px');
+                sparkle.style.setProperty('--sy', Math.sin(angle) * distance + 'px');
+                
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 2000);
+            }, 300);
+        }
+
+        // Show wishes function
+        function showWishes() {
+            const hiddenWishes = document.getElementById('hiddenWishes');
+            const btn = document.getElementById('wishesBtn');
+            
+            // Create heart burst
+            createHeartBurst(btn);
+            
+            // Create confetti
+            createConfetti();
+            
+            // Show hidden wishes
+            hiddenWishes.classList.add('show');
+            
+            // Change button text
+            btn.innerHTML = '<span class="candle">✨</span> Wish Granted! <span class="candle">✨</span>';
+            btn.style.background = 'linear-gradient(135deg, #ff6b9d, #ffd700)';
+            
+            // Create celebration balloons
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => createFloatingBalloon(), i * 100);
+            }
+        }
+
+        // Create heart burst
+        function createHeartBurst(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'burst-heart';
+                heart.innerHTML = ['❤️', '💖', '💗', '💕', '💝'][Math.floor(Math.random() * 5)];
+                heart.style.left = centerX + 'px';
+                heart.style.top = centerY + 'px';
+                
+                const angle = (i / 20) * Math.PI * 2;
+                const distance = 150 + Math.random() * 150;
+                heart.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                heart.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1500);
+            }
+        }
+
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#ffd700', '#ff6b9d', '#ff1493', '#fff', '#e94560', '#ff69b4'];
+            
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.width = (Math.random() * 12 + 6) + 'px';
+                confetti.style.height = (Math.random() * 12 + 6) + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.animationDelay = (Math.random() * 2) + 's';
+                
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        // Create floating balloon
+        function createFloatingBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.innerHTML = ['🎈', '🎉', '🎊', '✨', '🌟'][Math.floor(Math.random() * 5)];
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.top = '100vh';
+            balloon.style.animationDuration = '4s';
+            balloon.style.fontSize = '40px';
+            document.body.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 4000);
+        }
+
+        // Mouse sparkle trail
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.85) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = e.pageX + 'px';
+                sparkle.style.top = e.pageY + 'px';
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 30 + Math.random() * 40;
+                sparkle.style.setProperty('--sx', Math.cos(angle) * distance + 'px');
+                sparkle.style.setProperty('--sy', Math.sin(angle) * distance + 'px');
+                
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 2000);
+            }
+        });
+
+        // Initialize
+        window.onload = () => {
+            createBalloons();
+            createSparkles();
+        };
+    </script>
+
+</body>
+</html>
